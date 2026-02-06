@@ -22,9 +22,12 @@ envelope.addEventListener("click", () => {
 
 // Logic to move the NO btn
 
-noBtn.addEventListener("mouseover", () => {
-    const min = 200;
-    const max = 200;
+// Move the NO button when the user presses it (faster, immediate feel)
+noBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); // avoid focus/drag side-effects
+
+    const min = 100;
+    const max = 220;
 
     const distance = Math.random() * (max - min) + min;
     const angle = Math.random() * Math.PI * 2;
@@ -32,7 +35,8 @@ noBtn.addEventListener("mouseover", () => {
     const moveX = Math.cos(angle) * distance;
     const moveY = Math.sin(angle) * distance;
 
-    noBtn.style.transition = "transform 0.3s ease";
+    // very short transition for a snappier reaction
+    noBtn.style.transition = "transform 0.06s ease";
     noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
 });
 
